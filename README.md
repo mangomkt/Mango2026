@@ -60,5 +60,5 @@ Alt text / heading checks by URL (needs a small server function), UTM history, e
 
 - Set `ENDPOINT` in `src/views/Contact.vue` to a form backend (the form sends nothing until then)
 - Add a portfolio / case-studies page once you have projects to show
-- Per-page SEO meta (e.g. `@unhead/vue`), sitemap and `robots.txt`
+- Per-page SEO meta (e.g. `@unhead/vue`); `robots.txt` and `sitemap.xml` are in `public/` (regenerate the sitemap when adding tools)
 - Deploy (Netlify, Vercel or Cloudflare Pages) with SPA fallback to `index.html`
