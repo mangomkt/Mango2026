@@ -13,11 +13,11 @@ New tools = view in `src/views/tools/` + an entry in `src/data/tools.js` (replac
   - [x] Schema markup (JSON-LD) generator
   - [x] Word counter and keyword density
   - [x] Redirect (.htaccess) generator
-- [ ] Step 3: ADA tools
-  - [ ] Alt text checker (paste HTML)
-  - [ ] Heading structure checker (paste HTML)
-  - [ ] Accessibility statement generator
-  - [ ] Color blindness simulator
+- [x] Step 3: ADA tools
+  - [x] Alt text checker (paste HTML)
+  - [x] Heading structure checker (paste HTML)
+  - [x] Accessibility statement generator
+  - [x] Color blindness simulator
 - [ ] Step 4: Email tools
   - [ ] Subject line tester
   - [ ] Email signature builder

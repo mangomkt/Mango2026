@@ -76,6 +76,34 @@ const defs = [
     category: 'seo',
     load: () => import('../views/tools/RedirectGenerator.vue')
   },
+  {
+    slug: 'alt-text',
+    title: 'Alt Text Checker',
+    text: 'Paste your HTML and find images with missing or weak alt text.',
+    category: 'ada',
+    load: () => import('../views/tools/AltTextChecker.vue')
+  },
+  {
+    slug: 'headings',
+    title: 'Heading Structure Checker',
+    text: 'See your page outline and catch missing H1s, skipped levels and empty headings.',
+    category: 'ada',
+    load: () => import('../views/tools/HeadingChecker.vue')
+  },
+  {
+    slug: 'accessibility-statement',
+    title: 'Accessibility Statement Generator',
+    text: 'Create a clear accessibility statement page for your website.',
+    category: 'ada',
+    load: () => import('../views/tools/AccessibilityStatement.vue')
+  },
+  {
+    slug: 'color-blindness',
+    title: 'Color Blindness Simulator',
+    text: 'See how an image looks with the common types of color vision deficiency.',
+    category: 'ada',
+    load: () => import('../views/tools/ColorBlindSimulator.vue')
+  },
   // __NEXT_TOOL__
 ]
 
