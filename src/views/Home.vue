@@ -1,5 +1,6 @@
 <script setup>
-import { services, tools } from '../data/site'
+import { services } from '../data/site'
+import { featuredTools as tools } from '../data/tools'
 const colors = ['bg-mango-red', 'bg-mango-yellow', 'bg-mango-navy', 'bg-mango-sky']
 </script>
 

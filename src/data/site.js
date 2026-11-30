@@ -25,33 +25,6 @@ export const services = [
   }
 ]
 
-export const tools = [
-  {
-    to: '/tools/contrast',
-    title: 'Color Contrast Checker',
-    text: 'Check text and background colors against WCAG AA and AAA, with a one-click accessible fix.',
-    tag: 'ADA'
-  },
-  {
-    to: '/tools/qr',
-    title: 'QR Code Generator',
-    text: 'Make QR codes for links, text and Wi-Fi. Download as PNG or SVG, in your brand colors.',
-    tag: 'Print + Social'
-  },
-  {
-    to: '/tools/utm',
-    title: 'UTM Link Builder',
-    text: 'Tag campaign links so Google Analytics shows exactly which email, ad or post drove the visit.',
-    tag: 'Analytics'
-  },
-  {
-    to: '/tools/serp',
-    title: 'Google Snippet Preview',
-    text: 'Write page titles and meta descriptions that fit, and see how they will look in search results.',
-    tag: 'SEO'
-  }
-]
-
 export const brandSwatches = [
   { name: 'Mango Red', hex: '#D03F28' },
   { name: 'Mango Yellow', hex: '#FDBC38' },
