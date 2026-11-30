@@ -104,6 +104,35 @@ const defs = [
     category: 'ada',
     load: () => import('../views/tools/ColorBlindSimulator.vue')
   },
+  {
+    slug: 'subject-lines',
+    title: 'Email Subject Line Tester',
+    text: 'Score your subject line, spot spam triggers and preview it on phone and desktop.',
+    category: 'email',
+    featured: true,
+    load: () => import('../views/tools/SubjectLineTester.vue')
+  },
+  {
+    slug: 'email-signature',
+    title: 'Email Signature Builder',
+    text: 'Build a clean, professional signature that works in Gmail, Outlook and Apple Mail.',
+    category: 'email',
+    load: () => import('../views/tools/EmailSignature.vue')
+  },
+  {
+    slug: 'spam-checker',
+    title: 'Email Spam Word Checker',
+    text: 'Flag words and habits that can send your email to the spam folder.',
+    category: 'email',
+    load: () => import('../views/tools/SpamWordChecker.vue')
+  },
+  {
+    slug: 'email-auth',
+    title: 'SPF, DKIM & DMARC Generator',
+    text: 'Build the DNS records that help your email reach the inbox and stop spoofing.',
+    category: 'email',
+    load: () => import('../views/tools/EmailAuth.vue')
+  },
   // __NEXT_TOOL__
 ]
 

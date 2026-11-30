@@ -18,11 +18,11 @@ New tools = view in `src/views/tools/` + an entry in `src/data/tools.js` (replac
   - [x] Heading structure checker (paste HTML)
   - [x] Accessibility statement generator
   - [x] Color blindness simulator
-- [ ] Step 4: Email tools
-  - [ ] Subject line tester
-  - [ ] Email signature builder
-  - [ ] Spam word checker
-  - [ ] SPF / DKIM / DMARC generator
+- [x] Step 4: Email tools
+  - [x] Subject line tester
+  - [x] Email signature builder
+  - [x] Spam word checker
+  - [x] SPF / DKIM / DMARC generator
 - [ ] Step 5: Web and social tools
   - [ ] Image compressor and resizer
   - [ ] Favicon and app icon generator
