@@ -23,13 +23,13 @@ New tools = view in `src/views/tools/` + an entry in `src/data/tools.js` (replac
   - [x] Email signature builder
   - [x] Spam word checker
   - [x] SPF / DKIM / DMARC generator
-- [ ] Step 5: Web and social tools
-  - [ ] Image compressor and resizer
-  - [ ] Favicon and app icon generator
-  - [ ] Page speed budget calculator
-  - [ ] Social image sizes
-  - [ ] Accessible palette generator
-  - [ ] Character and hashtag counter
+- [x] Step 5: Web and social tools
+  - [x] Image compressor and resizer
+  - [x] Favicon and app icon generator
+  - [x] Page speed budget calculator
+  - [x] Social image sizes
+  - [x] Accessible palette generator
+  - [x] Character and hashtag counter
 - [ ] Step 6: Final checks, README, robots.txt and sitemap.xml
 
 ## Later / needs a backend

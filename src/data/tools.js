@@ -133,6 +133,49 @@ const defs = [
     category: 'email',
     load: () => import('../views/tools/EmailAuth.vue')
   },
+  {
+    slug: 'image-compressor',
+    title: 'Image Compressor & Resizer',
+    text: 'Shrink and resize images in your browser for faster pages. Nothing is uploaded.',
+    category: 'web',
+    featured: true,
+    load: () => import('../views/tools/ImageCompressor.vue')
+  },
+  {
+    slug: 'favicon',
+    title: 'Favicon & App Icon Generator',
+    text: 'One logo in, every favicon and app icon size out, with the code to add them.',
+    category: 'web',
+    load: () => import('../views/tools/FaviconGenerator.vue')
+  },
+  {
+    slug: 'speed-budget',
+    title: 'Page Speed Budget Calculator',
+    text: 'Estimate load time from file sizes and see how much page weight you can afford.',
+    category: 'web',
+    load: () => import('../views/tools/SpeedBudget.vue')
+  },
+  {
+    slug: 'social-sizes',
+    title: 'Social Image Sizes',
+    text: 'Current image sizes for each platform, plus a crop and resize tool.',
+    category: 'web',
+    load: () => import('../views/tools/SocialImageSizes.vue')
+  },
+  {
+    slug: 'palette',
+    title: 'Accessible Palette Generator',
+    text: 'Build a shade scale and matching colors with WCAG ratings for every swatch.',
+    category: 'web',
+    load: () => import('../views/tools/PaletteGenerator.vue')
+  },
+  {
+    slug: 'character-counter',
+    title: 'Character & Hashtag Counter',
+    text: 'Check text against limits for social posts, ads, titles and SMS.',
+    category: 'web',
+    load: () => import('../views/tools/CharacterCounter.vue')
+  },
   // __NEXT_TOOL__
 ]
 
