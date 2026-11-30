@@ -3,7 +3,12 @@
 Modern rebuild of the Mango Marketing site as an installable PWA.
 
 **Services:** websites, SEO optimization, ADA compliance, email marketing.
-**Free tools:** color contrast (WCAG) checker, QR code generator, UTM link builder, Google snippet preview. All run in the browser; nothing is uploaded.
+**Free tools (23):** all run in the browser and nothing is uploaded.
+
+- **SEO:** snippet preview, meta tag / Open Graph generator, robots.txt + sitemap generator, schema (JSON-LD) generator, word counter + keyword density, redirect generator
+- **ADA:** color contrast checker, alt text checker, heading structure checker, accessibility statement generator, color blindness simulator
+- **Email:** subject line tester, signature builder, spam word checker, SPF / DKIM / DMARC generator
+- **Web & social:** QR generator, UTM builder, image compressor, favicon generator, page speed budget, social image sizes, accessible palette generator, character + hashtag counter
 
 **Stack:** Vue 3 · Vue Router · Tailwind CSS v4 · Vite · vite-plugin-pwa · qrcode
 
@@ -32,9 +37,11 @@ Defined in `src/style.css` under `@theme` and usable as Tailwind classes (`bg-ma
 ```
 public/              logo, favicon, PWA icons
 src/
-  data/site.js       services, tools list, brand swatches (edit copy here)
-  utils/color.js     WCAG contrast helpers
-  components/        header, footer, install prompt, ToolShell
+  data/site.js       services and brand swatches (edit copy here)
+  data/tools.js      tool registry: drives routes, Tools page and Home
+  data/spamWords.js  shared spam-trigger list
+  utils/color.js     WCAG contrast and color helpers
+  components/        header, footer, install prompt, ToolShell, CodeBlock
   views/             Home, Services, Tools, Contact
   views/tools/       one file per tool (lazy-loaded)
   router/            routes + page titles
@@ -43,12 +50,11 @@ src/
 ## Adding a tool
 
 1. Create `src/views/tools/MyTool.vue` wrapped in `<ToolShell title="..." intro="...">`.
-2. Add a route in `src/router/index.js`.
-3. Add an entry to `tools` in `src/data/site.js` so it appears on the home and Tools pages.
+2. Add an entry to `defs` in `src/data/tools.js` (slug, title, text, category, `load`). The route, Tools page listing and search pick it up automatically. Set `featured: true` to show it on Home.
 
 ## Ideas for next tools
 
-Email subject-line tester, robots.txt / sitemap generator, meta tag and Open Graph generator, image compressor and resizer, email signature builder, UTM history, word and reading-level counter, favicon generator.
+Alt text / heading checks by URL (needs a small server function), UTM history, email preview across clients, QR codes with a logo, A/B test sample-size calculator, link-in-bio page builder, privacy policy / terms generator.
 
 ## TODO
 

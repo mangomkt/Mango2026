@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://mangomkt.com/sitemap.xml

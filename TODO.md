@@ -30,10 +30,14 @@ New tools = view in `src/views/tools/` + an entry in `src/data/tools.js` (replac
   - [x] Social image sizes
   - [x] Accessible palette generator
   - [x] Character and hashtag counter
-- [ ] Step 6: Final checks, README, robots.txt and sitemap.xml
+- [x] Step 6: Final checks, README, robots.txt and sitemap.xml
 
 ## Later / needs a backend
 - Contact form `ENDPOINT` (Formspree, Netlify Forms or own API)
 - Alt text / heading checks by URL (needs a small server function to fetch pages)
 - Portfolio / case studies page
 - Deploy (Netlify, Vercel or Cloudflare Pages)
+
+## Verification status
+- Every `.vue` / `.js` file passes a syntax check and all internal links resolve to real routes.
+- NOT yet verified: `npm install`, `npm run build`, or a visual run in a browser. Do this first on any machine with network access, then click through each tool.
