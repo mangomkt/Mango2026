@@ -1,8 +1,11 @@
 # Mango Marketing — mangomkt.com
 
-Modern rebuild of the Mango site as an installable PWA.
+Modern rebuild of the Mango Marketing site as an installable PWA.
 
-**Stack:** Vue 3 · Vue Router · Tailwind CSS v4 · Vite · vite-plugin-pwa
+**Services:** websites, SEO optimization, ADA compliance, email marketing.
+**Free tools:** color contrast (WCAG) checker, QR code generator, UTM link builder, Google snippet preview. All run in the browser; nothing is uploaded.
+
+**Stack:** Vue 3 · Vue Router · Tailwind CSS v4 · Vite · vite-plugin-pwa · qrcode
 
 ## Getting started
 
@@ -15,35 +18,41 @@ npm run preview   # preview the production build (PWA features work here)
 
 ## Brand colors (from the logo)
 
-| Token         | Hex       |
-| ------------- | --------- |
-| `mango-red`   | `#D03F28` |
-| `mango-yellow`| `#FDBC38` |
-| `mango-navy`  | `#2C5071` |
-| `mango-sky`   | `#C9DAE6` |
+| Token          | Hex       |
+| -------------- | --------- |
+| `mango-red`    | `#D03F28` |
+| `mango-yellow` | `#FDBC38` |
+| `mango-navy`   | `#2C5071` |
+| `mango-sky`    | `#C9DAE6` |
 
 Defined in `src/style.css` under `@theme` and usable as Tailwind classes (`bg-mango-red`, `text-mango-navy`, ...).
 
 ## Structure
 
 ```
-public/            logo, favicon, PWA icons
+public/              logo, favicon, PWA icons
 src/
-  components/      header, footer, install prompt
-  router/          routes
-  views/           Home, Services, Work, Contact
-  style.css        Tailwind + brand theme
-vite.config.js     Vite + PWA manifest/service worker
+  data/site.js       services, tools list, brand swatches (edit copy here)
+  utils/color.js     WCAG contrast helpers
+  components/        header, footer, install prompt, ToolShell
+  views/             Home, Services, Tools, Contact
+  views/tools/       one file per tool (lazy-loaded)
+  router/            routes + page titles
 ```
 
-## PWA
+## Adding a tool
 
-`vite-plugin-pwa` generates the manifest and a Workbox service worker that precaches the app shell, so the site is installable and works offline. Serve over HTTPS in production.
+1. Create `src/views/tools/MyTool.vue` wrapped in `<ToolShell title="..." intro="...">`.
+2. Add a route in `src/router/index.js`.
+3. Add an entry to `tools` in `src/data/site.js` so it appears on the home and Tools pages.
+
+## Ideas for next tools
+
+Email subject-line tester, robots.txt / sitemap generator, meta tag and Open Graph generator, image compressor and resizer, email signature builder, UTM history, word and reading-level counter, favicon generator.
 
 ## TODO
 
-- Replace placeholder copy in `src/views/*` with real content
-- Add real portfolio items to `Work.vue`
-- Set `ENDPOINT` in `Contact.vue` to a form backend
-- Add per-page SEO/meta (e.g. `@unhead/vue`) and a sitemap
-- Deploy (Netlify, Vercel or Cloudflare Pages; SPA fallback to `index.html`)
+- Set `ENDPOINT` in `src/views/Contact.vue` to a form backend (the form sends nothing until then)
+- Add a portfolio / case-studies page once you have projects to show
+- Per-page SEO meta (e.g. `@unhead/vue`), sitemap and `robots.txt`
+- Deploy (Netlify, Vercel or Cloudflare Pages) with SPA fallback to `index.html`
