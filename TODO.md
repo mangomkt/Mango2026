@@ -32,6 +32,12 @@ New tools = view in `src/views/tools/` + an entry in `src/data/tools.js` (replac
   - [x] Character and hashtag counter
 - [x] Step 6: Final checks, README, robots.txt and sitemap.xml
 
+## Design pass (motion + signature visuals)
+- [x] Live hero: logo M as a window onto drifting brand-color circles, pointer parallax
+- [x] Brand-color curtain page transitions (with failsafe and reduced-motion fallback)
+- [x] Scalloped section edges, pointer-origin card fills, tool marquee, shared PageHeader, focus styles
+- [ ] Verify in a real build: check hero on mobile widths, transition feel, and tune timings in `src/motion.css` / `src/utils/motion.js`
+
 ## Later / needs a backend
 - Contact form `ENDPOINT` (Formspree, Netlify Forms or own API)
 - Alt text / heading checks by URL (needs a small server function to fetch pages)

@@ -50,3 +50,20 @@ body {
 .hint {
   @apply font-normal text-mango-ink/50;
 }
+
+/* Keyboard focus: visible on light and dark sections */
+:focus-visible {
+  outline: 3px solid var(--color-mango-navy);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-mango-yellow);
+}
+
+.btn:hover {
+  translate: 0 -2px;
+}
+
+.skip-link {
+  @apply absolute left-4 top-3 z-[120] -translate-y-20 rounded-full bg-mango-yellow px-5 py-2 text-sm font-semibold text-mango-ink transition focus:translate-y-0;
+}

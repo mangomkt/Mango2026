@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
+import { coverScreen, revealScreen } from '../utils/motion'
 import Home from '../views/Home.vue'
 import Services from '../views/Services.vue'
 import Tools from '../views/Tools.vue'
@@ -18,11 +19,22 @@ export const router = createRouter({
     { path: '/work', redirect: '/services' },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],
-  scrollBehavior: () => ({ top: 0 })
+  scrollBehavior: (to, from, saved) => saved || (to.hash ? { el: to.hash, top: 90 } : { top: 0 })
+})
+
+// Brand-color curtain between pages (skipped on first load, same-page changes and reduced motion)
+router.beforeEach(async (to, from) => {
+  if (from === START_LOCATION || to.path === from.path) return true
+  await coverScreen()
+  return true
 })
 
 router.afterEach((to) => {
   if (to.meta.title) document.title = to.meta.title
+  // wait two frames so the new page is painted under the curtain before it lifts
+  requestAnimationFrame(() => requestAnimationFrame(revealScreen))
 })
+
+router.onError(revealScreen)
 
 export default router
