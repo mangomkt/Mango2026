@@ -39,3 +39,14 @@ body {
 .page-leave-to {
   opacity: 0;
 }
+
+/* Shared form styles for the tools */
+.field {
+  @apply w-full rounded-xl border border-mango-sky bg-white px-4 py-3 focus:border-mango-red focus:outline-none;
+}
+.lbl {
+  @apply block text-sm font-medium text-mango-navy;
+}
+.hint {
+  @apply font-normal text-mango-ink/50;
+}

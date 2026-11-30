@@ -39,7 +39,43 @@ const defs = [
     category: 'seo',
     featured: true,
     load: () => import('../views/tools/SerpPreview.vue')
-  }
+  },
+  {
+    slug: 'meta-tags',
+    title: 'Meta Tag & Open Graph Generator',
+    text: 'Generate the HTML for search results and for link previews on Facebook, LinkedIn and X.',
+    category: 'seo',
+    featured: true,
+    load: () => import('../views/tools/MetaTagGenerator.vue')
+  },
+  {
+    slug: 'robots-sitemap',
+    title: 'Robots.txt & Sitemap Generator',
+    text: 'Create the files search engines look for first, including rules for AI crawlers.',
+    category: 'seo',
+    load: () => import('../views/tools/RobotsSitemap.vue')
+  },
+  {
+    slug: 'schema',
+    title: 'Schema Markup Generator',
+    text: 'JSON-LD for local business, FAQ, product, article and organization rich results.',
+    category: 'seo',
+    load: () => import('../views/tools/SchemaGenerator.vue')
+  },
+  {
+    slug: 'word-counter',
+    title: 'Word Counter & Keyword Density',
+    text: 'Count words, check reading level and see your most-used keywords and phrases.',
+    category: 'seo',
+    load: () => import('../views/tools/WordCounter.vue')
+  },
+  {
+    slug: 'redirects',
+    title: 'Redirect Generator',
+    text: 'Turn a list of old and new URLs into Apache, Nginx or Netlify redirect rules.',
+    category: 'seo',
+    load: () => import('../views/tools/RedirectGenerator.vue')
+  },
   // __NEXT_TOOL__
 ]
 

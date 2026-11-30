@@ -7,12 +7,12 @@ New tools = view in `src/views/tools/` + an entry in `src/data/tools.js` (replac
 - [x] Content: services page, home, contact form
 - [x] Tools v1: contrast checker, QR generator, UTM builder, SERP preview
 - [x] Step 1: tool registry (`src/data/tools.js`), grouped/searchable Tools page, shared `CodeBlock`
-- [ ] Step 2: SEO tools
-  - [ ] Meta tag and Open Graph generator
-  - [ ] robots.txt and sitemap.xml generator
-  - [ ] Schema markup (JSON-LD) generator
-  - [ ] Word counter and keyword density
-  - [ ] Redirect (.htaccess) generator
+- [x] Step 2: SEO tools
+  - [x] Meta tag and Open Graph generator
+  - [x] robots.txt and sitemap.xml generator
+  - [x] Schema markup (JSON-LD) generator
+  - [x] Word counter and keyword density
+  - [x] Redirect (.htaccess) generator
 - [ ] Step 3: ADA tools
   - [ ] Alt text checker (paste HTML)
   - [ ] Heading structure checker (paste HTML)
