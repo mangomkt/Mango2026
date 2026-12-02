@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.vue'
 </script>
 
 <template>
-  <PageHeader title="Services" intro="Everything you need to build, protect and grow your online presence." />
+  <PageHeader title="Our Services" intro="Everything you need to build, protect and grow your online presence." />
 
   <section class="mx-auto max-w-6xl px-5 pb-24 pt-6">
     <div class="grid gap-6 md:grid-cols-2">
