@@ -47,6 +47,29 @@ src/
   router/            routes + page titles
 ```
 
+## Deploying (GitHub Actions to Cloudways)
+
+Every push to `main` builds the site and uploads `dist/` to the server over SFTP (`.github/workflows/deploy.yml`). If the build fails, nothing is uploaded and the live site stays as it was.
+
+**One-time setup:** in the repo go to Settings > Secrets and variables > Actions and add these **secrets**:
+
+| Secret | Value |
+| --- | --- |
+| `SFTP_HOST` | server IP or hostname from Cloudways (Application > Access Details) |
+| `SFTP_USER` | the application username |
+| `SFTP_PASSWORD` | its password |
+
+Optional **variables** (same page, Variables tab): `SFTP_PORT` (default `22`) and `SFTP_REMOTE_PATH` (default `public_html`, relative to the folder you land in after login).
+
+Never put credentials in the repo: it is public.
+
+**Run it by hand:** Actions tab > Deploy to Cloudways > Run workflow. Tick "clean" to also remove server files that are not in the build (it skips `.well-known/`). Leave it off the first time.
+
+**Notes**
+- `public/.htaccess` makes direct links such as `/tools/qr` work on Apache. Cloudways' Nginx and Varnish layers may cache pages, so purge Varnish from the Cloudways panel if a deploy does not show up.
+- Cloudways offers SFTP, not plain FTP, so the workflow uses SFTP.
+- Commit a `package-lock.json` (run `npm install` once locally) and switch the workflow's install step to `npm ci` for repeatable builds.
+
 ## Adding a tool
 
 1. Create `src/views/tools/MyTool.vue` wrapped in `<ToolShell title="..." intro="...">`.
@@ -61,4 +84,4 @@ Alt text / heading checks by URL (needs a small server function), UTM history, e
 - Set `ENDPOINT` in `src/views/Contact.vue` to a form backend (the form sends nothing until then)
 - Add a portfolio / case-studies page once you have projects to show
 - Per-page SEO meta (e.g. `@unhead/vue`); `robots.txt` and `sitemap.xml` are in `public/` (regenerate the sitemap when adding tools)
-- Deploy (Netlify, Vercel or Cloudflare Pages) with SPA fallback to `index.html`
+- Deploy: done via GitHub Actions to Cloudways (see "Deploying"); add the three secrets first

@@ -1,0 +1,80 @@
+name: Deploy to Cloudways
+
+# Builds the site and uploads dist/ to the server over SFTP whenever main changes.
+# Credentials come from repository secrets (Settings > Secrets and variables > Actions):
+#   SFTP_HOST, SFTP_USER, SFTP_PASSWORD
+# Optional repository variables: SFTP_PORT (default 22), SFTP_REMOTE_PATH (default public_html)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      clean:
+        description: 'Also delete files on the server that are not in this build'
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Check deploy settings
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          missing=""
+          for v in SFTP_HOST SFTP_USER SFTP_PASSWORD; do
+            if [ -z "${!v}" ]; then missing="$missing $v"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secret(s):$missing. Add them under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload to server
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_PORT: ${{ vars.SFTP_PORT || '22' }}
+          REMOTE_PATH: ${{ vars.SFTP_REMOTE_PATH || 'public_html' }}
+          CLEAN: ${{ inputs.clean }}
+        run: |
+          DELETE=""
+          if [ "$CLEAN" = "true" ]; then
+            DELETE="--delete --exclude-glob .well-known/"
+            echo "Clean mode: files not in this build will be removed from $REMOTE_PATH"
+          fi
+          lftp -u "$SFTP_USER","$SFTP_PASSWORD" "sftp://$SFTP_HOST:$SFTP_PORT" <<EOF
+          set sftp:auto-confirm yes
+          set net:max-retries 3
+          set net:timeout 20
+          mirror --reverse --verbose --parallel=4 $DELETE dist/ "$REMOTE_PATH"
+          bye
+          EOF
