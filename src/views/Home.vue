@@ -32,7 +32,7 @@ const marqueeSeconds = names.length * 9
           Websites, SEO, ADA compliance and email marketing, plus {{ tools.length }} free tools you can use today.
         </p>
         <div class="fade-in mt-8 flex flex-wrap gap-3" style="--delay: 950ms">
-          <RouterLink to="/tools" class="btn btn-primary">Try the free tools</RouterLink>
+          <RouterLink to="/tools" class="btn btn-primary">Try the FREE tools</RouterLink>
           <RouterLink to="/services" class="btn btn-ghost">See our services</RouterLink>
         </div>
       </div>
