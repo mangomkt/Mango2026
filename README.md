@@ -70,6 +70,30 @@ Never put credentials in the repo: it is public.
 - Cloudways offers SFTP, not plain FTP, so the workflow uses SFTP.
 - Commit a `package-lock.json` (run `npm install` once locally) and switch the workflow's install step to `npm ci` for repeatable builds.
 
+## Contact form (Mailjet)
+
+The form posts to `public/api/contact.php`, which validates the message and sends it with the Mailjet API. Your keys never reach the browser or the repo.
+
+**Add four more repository secrets** (Settings > Secrets and variables > Actions):
+
+| Secret | Value |
+| --- | --- |
+| `MAILJET_API_KEY` | API key from Mailjet (Account settings > REST API > API Key Management) |
+| `MAILJET_API_SECRET` | the matching secret key |
+| `MAIL_TO` | where enquiries go. Several addresses can be separated by commas |
+| `MAIL_FROM` | the sender address, which **must be verified in Mailjet** (Senders & domains) |
+
+Each deploy writes them into `api/config.php` on the server (`scripts/write-api-config.mjs`). That file is git-ignored, blocked from the web by `api/.htaccess`, and returns nothing if requested. If a secret is missing, the deploy still succeeds with a warning and the form tells visitors it is not set up yet.
+
+**Mailjet setup**
+1. Verify `MAIL_FROM` in Mailjet. For best delivery, authenticate the whole domain: add the SPF and DKIM records Mailjet shows you at your DNS host (the site's SPF / DKIM / DMARC tool on the Free tools page helps format them).
+2. Add the secrets above, then re-run the deploy (Actions > Deploy to Cloudways > Run workflow).
+3. Send a test from the Contact page. The email arrives with the visitor's address as Reply-To.
+
+**Protection built in:** hidden honeypot field, minimum time on page, same-site check, 5 messages per visitor per hour (60 per hour overall), input limits, and escaped HTML. Errors from Mailjet are written to the server's PHP error log (Cloudways: Application > Monitoring > Logs) and never shown to visitors.
+
+**Local development:** `npm run dev` does not run PHP, so the form shows an error locally. Test it on the server, or serve the built `dist/` with PHP (`php -S localhost:8000 -t dist`, with `dist/api/config.php` created by `node scripts/write-api-config.mjs` and the four values in your environment).
+
 ## Adding a tool
 
 1. Create `src/views/tools/MyTool.vue` wrapped in `<ToolShell title="..." intro="...">`.
@@ -81,7 +105,7 @@ Alt text / heading checks by URL (needs a small server function), UTM history, e
 
 ## TODO
 
-- Set `ENDPOINT` in `src/views/Contact.vue` to a form backend (the form sends nothing until then)
+- Contact form: add the four Mailjet secrets (see "Contact form") and verify the sender in Mailjet
 - Add a portfolio / case-studies page once you have projects to show
 - Per-page SEO meta (e.g. `@unhead/vue`); `robots.txt` and `sitemap.xml` are in `public/` (regenerate the sitemap when adding tools)
 - Deploy: done via GitHub Actions to Cloudways (see "Deploying"); add the three secrets first
