@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
-/* Brand colors sampled from the Mango "M" logo */
+/* Brand colors sampled from the Mango "M" logo, plus the dark neutrals of the business look */
 @theme {
   --color-mango-red: #d03f28;
   --color-mango-yellow: #fdbc38;
   --color-mango-navy: #2c5071;
   --color-mango-sky: #c9dae6;
-  --color-mango-ink: #14202b;
+  --color-mango-ink: #0b1620;
+  --color-mango-steel: #12202c;
+  --color-mango-concrete: #eef1f4;
+  --color-mango-pass: #4cc38a;
 
-  --font-display: "DM Serif Display", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Square, engineered corners everywhere (tool pages inherit this) */
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --radius-3xl: 4px;
 }
 
 html {
@@ -21,34 +31,45 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-.btn {
-  @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition;
+.font-display {
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
-.btn-primary {
-  @apply bg-mango-red text-white hover:bg-mango-red/90;
-}
-.btn-ghost {
-  @apply border border-mango-navy/30 text-mango-navy hover:bg-mango-sky/40;
+h3.font-display,
+h4.font-display {
+  font-weight: 700;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 0.2s ease;
+.btn {
+  @apply inline-flex min-h-12 items-center justify-center rounded-sm px-6 py-3 text-sm font-semibold transition duration-200;
 }
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
+.btn-primary {
+  @apply bg-mango-red text-white hover:bg-[#b93522];
+}
+.btn-ghost {
+  @apply border border-mango-navy/40 text-mango-navy hover:border-mango-navy hover:bg-mango-navy hover:text-white;
+}
+.on-dark .btn-ghost {
+  @apply border-white/40 text-white hover:border-white hover:bg-white hover:text-mango-ink;
+}
+.btn:active {
+  translate: 0 1px;
 }
 
 /* Shared form styles for the tools */
 .field {
-  @apply w-full rounded-xl border border-mango-sky bg-white px-4 py-3 focus:border-mango-red focus:outline-none;
+  @apply w-full rounded-md border border-mango-navy/25 bg-white px-4 py-3 focus:border-mango-red focus:outline-none;
 }
 .lbl {
-  @apply block text-sm font-medium text-mango-navy;
+  @apply block text-sm font-semibold text-mango-navy;
 }
 .hint {
-  @apply font-normal text-mango-ink/50;
+  @apply font-normal text-mango-ink/60;
 }
 
 /* Keyboard focus: visible on light and dark sections */
@@ -60,10 +81,15 @@ body {
   outline-color: var(--color-mango-yellow);
 }
 
-.btn:hover {
-  translate: 0 -2px;
+.skip-link {
+  @apply absolute left-4 top-3 z-[120] -translate-y-20 rounded-sm bg-mango-yellow px-5 py-2 text-sm font-semibold text-mango-ink transition focus:translate-y-0;
 }
 
-.skip-link {
-  @apply absolute left-4 top-3 z-[120] -translate-y-20 rounded-full bg-mango-yellow px-5 py-2 text-sm font-semibold text-mango-ink transition focus:translate-y-0;
+/* Blueprint grid used on dark sections */
+.grid-bg {
+  background-color: var(--color-mango-ink);
+  background-image:
+    linear-gradient(rgba(201, 218, 230, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 218, 230, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
 }

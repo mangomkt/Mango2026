@@ -6,8 +6,8 @@ export const reducedMotion = () =>
 // Page curtain state: idle -> cover -> reveal -> idle
 export const curtain = reactive({ state: 'idle' })
 
-const COVER_MS = 720
-const REVEAL_MS = 780
+const COVER_MS = 640
+const REVEAL_MS = 700
 let revealTimer
 let failsafe
 
@@ -41,6 +41,24 @@ export function useEnter() {
     }
   )
   return ready
+}
+
+/** Runs cb now, or as soon as the page curtain is no longer covering the screen. */
+export function onCurtainClear(cb) {
+  if (curtain.state !== 'cover') {
+    cb()
+    return () => {}
+  }
+  const stop = watch(
+    () => curtain.state,
+    (s) => {
+      if (s !== 'cover') {
+        stop()
+        cb()
+      }
+    }
+  )
+  return stop
 }
 
 /** Sets the pointer position on a card so its fill grows from there. */

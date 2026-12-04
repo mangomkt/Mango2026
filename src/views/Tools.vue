@@ -2,15 +2,8 @@
 import { ref, computed } from 'vue'
 import { tools, toolCategories } from '../data/tools'
 import PageHeader from '../components/PageHeader.vue'
-import { spot } from '../utils/motion'
 
 const q = ref('')
-const fills = [
-  { fill: 'var(--mango-yellow)', on: 'var(--mango-ink)' },
-  { fill: 'var(--mango-red)', on: '#fff' },
-  { fill: 'var(--mango-sky)', on: 'var(--mango-ink)' },
-  { fill: 'var(--mango-navy)', on: '#fff' }
-]
 
 const grouped = computed(() => {
   const term = q.value.trim().toLowerCase()
@@ -31,30 +24,25 @@ const grouped = computed(() => {
     intro="Practical tools for website owners and marketers. No sign-up, and nothing you enter leaves your browser."
   />
 
-  <section class="mx-auto max-w-6xl px-5 pb-24 pt-4">
+  <section class="mx-auto max-w-6xl px-5 pb-24 pt-10">
     <label class="block max-w-md">
       <span class="sr-only">Search tools</span>
-      <input
-        v-model="q"
-        type="search"
-        placeholder="Search tools…"
-        class="w-full rounded-full border border-mango-sky px-5 py-3 focus:border-mango-red focus:outline-none"
-      />
+      <input v-model="q" type="search" placeholder="Search tools…" class="field" />
     </label>
 
     <div v-for="c in grouped" :key="c.key" class="mt-12">
-      <h2 class="font-display text-3xl text-mango-navy">{{ c.title }}</h2>
-      <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 class="font-display text-2xl text-mango-ink md:text-3xl">{{ c.title }}</h2>
+      <div class="mt-5 grid border-l border-t border-mango-ink/10 bg-mango-concrete sm:grid-cols-2 lg:grid-cols-3">
         <RouterLink
           v-for="(t, i) in c.items"
           :key="t.slug"
+          v-reveal="i % 3"
           :to="t.to"
-          class="spot rounded-3xl border border-mango-sky p-6 text-mango-navy"
-          :style="{ '--fill': fills[i % 4].fill, '--on': fills[i % 4].on }"
-          @pointermove="spot"
+          class="tile block border-b border-r border-mango-ink/10 p-6"
         >
-          <h3 class="font-display text-xl">{{ t.title }}</h3>
-          <p class="mt-2 text-sm opacity-80">{{ t.text }}</p>
+          <h3 class="font-display text-lg text-mango-ink">{{ t.title }}</h3>
+          <p class="mt-2 text-sm text-mango-ink/70">{{ t.text }}</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-mango-red">Open tool <span class="arrow inline-block" aria-hidden="true">&rarr;</span></span>
         </RouterLink>
       </div>
     </div>

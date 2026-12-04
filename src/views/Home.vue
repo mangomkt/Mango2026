@@ -1,100 +1,88 @@
 <script setup>
 import { services } from '../data/site'
 import { tools, featuredTools } from '../data/tools'
-import HeroM from '../components/HeroM.vue'
-import { useEnter, spot } from '../utils/motion'
+import SiteCheck from '../components/SiteCheck.vue'
+import { useEnter, reducedMotion } from '../utils/motion'
 
 const ready = useEnter()
+const accents = ['border-mango-red', 'border-mango-yellow', 'border-mango-navy', 'border-mango-sky']
 
-const fills = [
-  { fill: 'var(--mango-red)', on: '#fff' },
-  { fill: 'var(--mango-yellow)', on: 'var(--mango-ink)' },
-  { fill: 'var(--mango-navy)', on: '#fff' },
-  { fill: 'var(--mango-sky)', on: 'var(--mango-ink)' }
-]
-
-// The marquee repeats the list twice so the loop is seamless
-const names = tools.map((t) => t.title)
-const loop = [...names, ...names]
-const marqueeSeconds = names.length * 9
+// Soft spotlight in the hero that follows the pointer
+function glow(e) {
+  if (reducedMotion()) return
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', e.clientX - r.left + 'px')
+  e.currentTarget.style.setProperty('--my', e.clientY - r.top + 'px')
+}
 </script>
 
 <template>
-  <section class="relative overflow-hidden bg-mango-sky/40" :class="{ 'is-ready': ready }">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-24 pt-14 md:grid-cols-[1.15fr_0.85fr] md:pb-28 md:pt-20">
+  <section class="hero on-dark bg-mango-ink pb-36 pt-16 md:pb-44 md:pt-24" :class="{ 'is-ready': ready }" @pointermove="glow">
+    <div class="hero-grid" aria-hidden="true" />
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
-        <h1 class="font-display text-[3.5rem] leading-[0.95] tracking-tight text-mango-navy sm:text-7xl lg:text-[6.25rem]">
-          <span class="reveal-line" style="--i: 0"><span>Grow your</span></span>
-          <span class="reveal-line" style="--i: 1"><span>business</span></span>
-          <span class="reveal-line" style="--i: 2"><span>online.</span></span>
+        <div class="mb-6 h-1 w-14 bg-mango-red" aria-hidden="true" />
+        <h1 class="font-display text-[2.6rem] text-white sm:text-6xl lg:text-[4.4rem]">
+          <span class="reveal-line" style="--i: 0"><span>Websites that</span></span>
+          <span class="reveal-line" style="--i: 1"><span>win business.</span></span>
         </h1>
-        <p class="fade-in mt-8 max-w-md text-lg text-mango-ink/75" style="--delay: 800ms">
+        <p class="fade-in mt-7 max-w-lg text-lg text-mango-sky" style="--d: 450">
           Websites, SEO, ADA compliance and email marketing, plus {{ tools.length }} free tools you can use today.
         </p>
-        <div class="fade-in mt-8 flex flex-wrap gap-3" style="--delay: 950ms">
-          <RouterLink to="/tools" class="btn btn-primary">Try the FREE tools</RouterLink>
+        <div class="fade-in mt-8 flex flex-wrap gap-3" style="--d: 600">
+          <RouterLink to="/tools" class="btn btn-primary">Try the free tools</RouterLink>
           <RouterLink to="/services" class="btn btn-ghost">See our services</RouterLink>
         </div>
       </div>
-      <HeroM />
+      <div class="fade-in" style="--d: 700"><SiteCheck /></div>
     </div>
-    <div class="scallop absolute inset-x-0 bottom-0" style="--scallop-color: #fff" aria-hidden="true" />
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 pb-24 pt-16">
-    <h2 class="font-display text-4xl tracking-tight text-mango-navy md:text-5xl">What we do</h2>
-    <p class="mt-3 max-w-lg text-mango-ink/70">
-      The four things that decide whether customers find you, trust you and come back.
-    </p>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- Services overlap the hero -->
+  <section class="relative z-10 mx-auto -mt-24 max-w-6xl px-5 md:-mt-28" aria-labelledby="svc-h">
+    <h2 id="svc-h" class="sr-only">Services</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <RouterLink
         v-for="(s, i) in services"
         :key="s.key"
+        v-reveal="i"
         :to="`/services#${s.key}`"
-        class="spot flex flex-col rounded-3xl border border-mango-sky p-7 text-mango-navy"
-        :style="{ '--fill': fills[i % 4].fill, '--on': fills[i % 4].on }"
-        @pointermove="spot"
+        class="svc-card block border border-mango-ink/10 border-t-4 bg-white p-6 shadow-lg"
+        :class="accents[i % 4]"
       >
-        <h3 class="font-display text-2xl">{{ s.title }}</h3>
-        <p class="mt-3 text-sm opacity-80">{{ s.text }}</p>
+        <h3 class="font-display text-lg text-mango-ink">{{ s.title }}</h3>
+        <p class="mt-2 text-sm text-mango-ink/70">{{ s.text }}</p>
       </RouterLink>
     </div>
   </section>
 
-  <div class="scallop" style="--scallop-color: #2c5071" aria-hidden="true" />
-  <section class="on-dark bg-mango-navy pb-24 pt-8">
-    <div class="marquee font-display text-5xl text-mango-yellow md:text-7xl" aria-hidden="true">
-      <div class="marquee__track" :style="{ animationDuration: marqueeSeconds + 's' }">
-        <span v-for="(n, i) in loop" :key="i" class="marquee__item">{{ n }}<i class="marquee__sep" /></span>
-      </div>
+  <section class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 v-reveal class="font-display max-w-xl text-3xl text-mango-ink md:text-5xl">Free tools that do real work</h2>
+      <RouterLink v-reveal to="/tools" class="btn btn-ghost">All {{ tools.length }} tools</RouterLink>
     </div>
-
-    <div class="mx-auto max-w-6xl px-5">
-      <h2 class="mt-16 font-display text-4xl tracking-tight text-white md:text-5xl">Free tools. No sign-up.</h2>
-      <p class="mt-3 max-w-xl text-mango-sky">Everything runs in your browser, so nothing you enter is uploaded.</p>
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <RouterLink
-          v-for="t in featuredTools"
-          :key="t.slug"
-          :to="t.to"
-          class="spot rounded-3xl bg-white p-7 text-mango-navy"
-          style="--fill: var(--mango-yellow); --on: var(--mango-ink)"
-          @pointermove="spot"
-        >
-          <p class="text-sm font-semibold opacity-70">{{ t.tag }}</p>
-          <h3 class="mt-1 font-display text-2xl">{{ t.title }}</h3>
-          <p class="mt-2 text-sm opacity-80">{{ t.text }}</p>
-        </RouterLink>
-      </div>
-      <RouterLink to="/tools" class="btn mt-10 !bg-mango-yellow !text-mango-ink hover:!bg-mango-yellow/90">
-        See all {{ tools.length }} tools
+    <div class="mt-10 grid border-l border-t border-mango-ink/10 bg-mango-concrete sm:grid-cols-2 lg:grid-cols-3">
+      <RouterLink
+        v-for="(t, i) in featuredTools.slice(0, 6)"
+        :key="t.slug"
+        v-reveal="i % 3"
+        :to="t.to"
+        class="tile block border-b border-r border-mango-ink/10 p-7"
+      >
+        <h3 class="font-display text-lg text-mango-ink">{{ t.title }}</h3>
+        <p class="mt-2 text-sm text-mango-ink/70">{{ t.text }}</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-mango-red">Open tool <span class="arrow inline-block" aria-hidden="true">&rarr;</span></span>
       </RouterLink>
     </div>
   </section>
 
-  <section class="mx-auto max-w-3xl px-5 py-24 text-center">
-    <h2 class="font-display text-4xl tracking-tight text-mango-navy md:text-6xl">Ready to get started?</h2>
-    <p class="mt-4 text-mango-ink/70">Tell us about your project and we will send a free, no-pressure quote.</p>
-    <RouterLink to="/contact" class="btn btn-primary mt-8">Contact Mango</RouterLink>
+  <section class="on-dark grid-bg">
+    <div v-reveal class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-16 md:flex-row md:items-center">
+      <div>
+        <h2 class="font-display text-3xl text-white md:text-4xl">Ready for a site that works as hard as you do?</h2>
+        <p class="mt-3 max-w-xl text-mango-sky">Tell us what you need and get a free quote.</p>
+      </div>
+      <RouterLink to="/contact" class="btn btn-primary shrink-0">Get a free quote</RouterLink>
+    </div>
   </section>
 </template>

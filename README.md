@@ -29,6 +29,11 @@ npm run preview   # preview the production build (PWA features work here)
 | `mango-yellow` | `#FDBC38` |
 | `mango-navy`   | `#2C5071` |
 | `mango-sky`    | `#C9DAE6` |
+| `mango-ink`    | `#0B1620` |
+| `mango-steel`  | `#12202C` |
+| `mango-concrete` | `#EEF1F4` |
+
+Type: Archivo (headings) and IBM Plex Sans (body). Corners are square on purpose: the radius tokens are overridden in `src/style.css`.
 
 Defined in `src/style.css` under `@theme` and usable as Tailwind classes (`bg-mango-red`, `text-mango-navy`, ...).
 
@@ -41,6 +46,8 @@ src/
   data/tools.js      tool registry: drives routes, Tools page and Home
   data/spamWords.js  shared spam-trigger list
   utils/color.js     WCAG contrast and color helpers
+  utils/motion.js    page wipe state; utils/reveal.js is the v-reveal scroll animation
+  motion.css         all animation CSS (respects prefers-reduced-motion)
   components/        header, footer, install prompt, ToolShell, CodeBlock
   views/             Home, Services, Tools, Contact
   views/tools/       one file per tool (lazy-loaded)

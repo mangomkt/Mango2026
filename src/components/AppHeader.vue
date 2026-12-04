@@ -11,11 +11,11 @@ const links = [
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-mango-sky/60 bg-white/85 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+  <header class="on-dark sticky top-0 z-40 border-b border-white/10 bg-mango-ink/95 backdrop-blur">
+    <div class="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-5">
       <RouterLink to="/" class="flex items-center gap-3" @click="open = false">
         <img src="/logo.png" alt="" class="h-9 w-9" />
-        <span class="font-display text-xl text-mango-navy">Mango Marketing</span>
+        <span class="font-display whitespace-nowrap text-lg text-white">Mango Marketing</span>
       </RouterLink>
 
       <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
@@ -23,16 +23,17 @@ const links = [
           v-for="l in links"
           :key="l.to"
           :to="l.to"
-          class="text-sm font-medium text-mango-navy/80 transition hover:text-mango-red"
-          active-class="!text-mango-red"
+          class="border-b-2 border-transparent py-1 text-sm font-medium text-mango-sky transition hover:text-white"
+          active-class="!border-mango-red !text-white"
+          exact-active-class="!border-mango-red !text-white"
         >
           {{ l.label }}
         </RouterLink>
-        <RouterLink to="/contact" class="btn btn-primary">Get a free quote</RouterLink>
+        <RouterLink to="/contact" class="btn btn-primary">Get a quote</RouterLink>
       </nav>
 
       <button
-        class="rounded-lg p-2 text-mango-navy md:hidden"
+        class="p-2 text-white md:hidden"
         aria-label="Toggle menu"
         :aria-expanded="open"
         @click="open = !open"
@@ -44,17 +45,18 @@ const links = [
       </button>
     </div>
 
-    <nav v-if="open" class="border-t border-mango-sky/60 bg-white px-5 pb-4 md:hidden" aria-label="Mobile">
+    <nav v-if="open" class="border-t border-white/10 bg-mango-ink px-5 pb-4 md:hidden" aria-label="Mobile">
       <RouterLink
         v-for="l in links"
         :key="l.to"
         :to="l.to"
-        class="block py-3 text-base font-medium text-mango-navy"
-        active-class="!text-mango-red"
+        class="block py-3 text-base font-medium text-mango-sky"
+        active-class="!text-white"
         @click="open = false"
       >
         {{ l.label }}
       </RouterLink>
+      <RouterLink to="/contact" class="btn btn-primary mt-2 w-full" @click="open = false">Get a quote</RouterLink>
     </nav>
   </header>
 </template>

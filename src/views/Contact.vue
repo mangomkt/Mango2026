@@ -50,14 +50,14 @@ async function submit() {
 }
 
 const field =
-  'mt-1 w-full rounded-xl border border-mango-sky px-4 py-3 focus:border-mango-red focus:outline-none'
+  'mt-1 w-full rounded-md border border-mango-navy/25 px-4 py-3 focus:border-mango-red focus:outline-none'
 </script>
 
 <template>
   <PageHeader title="Let's talk" intro="Tell us about your project and we will get back to you with a free quote." />
 
   <section class="mx-auto max-w-2xl px-5 pb-24 pt-6">
-    <div v-if="status === 'sent'" role="status" class="rounded-3xl bg-mango-sky/40 p-8">
+    <div v-if="status === 'sent'" role="status" class="border-t-4 border-mango-red bg-mango-concrete p-8">
       <h2 class="font-display text-3xl text-mango-navy">Message sent</h2>
       <p class="mt-2 text-mango-ink/75">Thanks! We will reply to your email soon.</p>
       <button class="btn btn-ghost mt-6" @click="status = 'idle'">Send another message</button>
@@ -65,22 +65,22 @@ const field =
 
     <form v-else class="space-y-5" @submit.prevent="submit">
       <label class="block">
-        <span class="text-sm font-medium text-mango-navy">Name</span>
+        <span class="text-sm font-semibold text-mango-navy">Name</span>
         <input v-model="form.name" required maxlength="100" autocomplete="name" :class="field" />
       </label>
       <label class="block">
-        <span class="text-sm font-medium text-mango-navy">Email</span>
+        <span class="text-sm font-semibold text-mango-navy">Email</span>
         <input v-model="form.email" type="email" required maxlength="254" autocomplete="email" :class="field" />
       </label>
       <label class="block">
-        <span class="text-sm font-medium text-mango-navy">I'm interested in</span>
+        <span class="text-sm font-semibold text-mango-navy">I'm interested in</span>
         <select v-model="form.service" :class="field">
           <option value="">Not sure yet</option>
           <option v-for="s in services" :key="s.key" :value="s.key">{{ s.title }}</option>
         </select>
       </label>
       <label class="block">
-        <span class="text-sm font-medium text-mango-navy">Message</span>
+        <span class="text-sm font-semibold text-mango-navy">Message</span>
         <textarea v-model="form.message" rows="5" required minlength="5" maxlength="5000" :class="field" />
       </label>
 
